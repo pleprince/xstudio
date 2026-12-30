@@ -424,7 +424,6 @@ xstudio::utility::Timecode FFMpegDecoder::first_frame_timecode() {
             msg.str().c_str());
 
         AVPacket *newPacket = av_packet_alloc();
-        av_init_packet(newPacket);
 
         uint32_t timecodeOffset = 0;
         while (!av_read_frame(av_format_ctx_, newPacket)) {

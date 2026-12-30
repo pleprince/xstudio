@@ -40,6 +40,6 @@ This version of xSTUDIO is compatible with `VFX Reference Platforms 2024, 2025, 
       * - `openexr <https://github.com/AcademySoftwareFoundation/openexr>`_ 
         - 3.1.x - 3.4.x
       * - `ffmpeg <https://github.com/FFmpeg/FFmpeg>`_ 
-        - 7.1.x - 8.1.x
+        - 7.1.x - 9.1.x
       * - `Qt <https://www.qt.io/download-qt-installer>`_
         - 6.5.3 - 6.8.3

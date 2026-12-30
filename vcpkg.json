@@ -43,6 +43,8 @@
         "iconv",
         "lzma",
         "mp3lame",
+        "ocio",
+        "openapv",
         "openjpeg",
         "openmpt",
         "openssl",
@@ -59,7 +61,8 @@
         "xml2",
         "x264",
         "x265",
-        "zlib"
+        "zlib",
+        "zscale"
       ]
     }
   ],
@@ -91,7 +94,7 @@
     },
     {
       "name": "ffmpeg",
-      "version": "8.1.2#3"
+      "version": "9.1#2"
     },
     {
       "name": "freetype",

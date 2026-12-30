@@ -1,0 +1,29 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1d62f3c..afa47e5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -112,7 +112,23 @@ include(CheckCCompilerFlag)
+ 
+ # Set compiler flags and options.
+ if(MSVC)
+-  message("Not supported yet!")
++    if(ENABLE_COVERAGE)
++        set(CMAKE_BUILD_TYPE "Debug")
++    endif()
++    if(NOT CMAKE_BUILD_TYPE)
++        set(CMAKE_BUILD_TYPE "Release")
++    endif()
++    message("CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}")
++
++    if("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
++        set(OPT_LV "/Od")
++        set(OPT_DBG "/Zi")
++    else()
++        set(OPT_LV "/O2")
++        set(OPT_DBG "/DNDEBUG")
++    endif()
++
++    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${OPT_DBG} ${OPT_LV} /W3 /wd4996")
+ elseif(UNIX OR MINGW)
+     if(ENABLE_COVERAGE)
+         set(CMAKE_BUILD_TYPE "Debug")

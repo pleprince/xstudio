@@ -1,0 +1,49 @@
+diff --git a/pkgconfig/oapv.pc.in b/pkgconfig/oapv.pc.in
+index 2179a6a..fad170a 100644
+--- a/pkgconfig/oapv.pc.in
++++ b/pkgconfig/oapv.pc.in
+@@ -11,7 +11,7 @@ Version: @VERSION_APISET@.@VERSION_MAJOR@.@VERSION_MINOR@.@VERSION_PATCH@
+ 
+ Requires:
+ Libs: -L${libdir} -l@LIB_NAME_BASE@
+-Libs.private: -lm
++Libs.private: @EXTRA_LIBS_PRIVATE@
+ 
+ Cflags: -I${includedir} -I${includedir}/@LIB_NAME_BASE@ @EXTRA_CFLAGS@
+ Cflags.private: @EXTRA_CFLAGS_PRIVATE@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 0043129..b988019 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -196,11 +196,7 @@ endif()
+ #
+ if(OAPV_BUILD_SHARED_LIB)
+   set_target_properties(${LIB_NAME_BASE}_dynamic PROPERTIES PUBLIC_HEADER "${OAPV_PUBLIC_HEADERS}")
+-  if(MSVC)
+-    set(OAPV_IMPORT_LIBDIR ${CMAKE_INSTALL_LIBDIR}/import)
+-  else()
+-    set(OAPV_IMPORT_LIBDIR ${CMAKE_INSTALL_LIBDIR})
+-  endif()
++  set(OAPV_IMPORT_LIBDIR ${CMAKE_INSTALL_LIBDIR})
+   install(TARGETS ${LIB_NAME_BASE}_dynamic
+           RUNTIME COMPONENT Libraries DESTINATION ${CMAKE_INSTALL_BINDIR}
+           LIBRARY
+@@ -215,7 +211,7 @@ if(OAPV_BUILD_SHARED_LIB)
+   )
+ endif()
+ 
+-if(NOT MSVC)
++if(OAPV_BUILD_SHARED_LIB OR OAPV_BUILD_STATIC_LIB)
+     if(OAPV_BUILD_SHARED_LIB)
+         set(EXTRA_CFLAGS "")
+         set(EXTRA_CFLAGS_PRIVATE "-DOAPV_STATIC_DEFINE")
+@@ -225,6 +221,9 @@ if(NOT MSVC)
+     endif()
+     if(NOT WIN32)
+         set(EXTRA_CFLAGS_PRIVATE "${EXTRA_CFLAGS_PRIVATE} -pthread")
++        set(EXTRA_LIBS_PRIVATE "-lm")
++    else()
++        set(EXTRA_LIBS_PRIVATE "")
+     endif()
+     configure_file(
+       "${CMAKE_SOURCE_DIR}/pkgconfig/${LIB_NAME_BASE}.pc.in"
